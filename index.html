@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Jaimin &amp; Dharmi — Wedding Invitation | Jaimin.web</title>
+  <meta name="author" content="Jaimin.web">
+  <meta name="description" content="A sample wedding invitation website by Jaimin.web — carved sage doors and ivory curtains open onto a rose garden, where the couple's names write themselves in.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#8E9C7B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jaimin.web">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Jaimin &amp; Dharmi — Wedding Invitation | Jaimin.web">
+  <meta property="og:description" content="Carved sage doors and ivory curtains open onto a rose garden, where the couple's names write themselves in.">
+  <meta property="og:image" content="assets/media/templates/intro-end.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+
+  <link rel="preload" as="image" href="assets/media/templates/intro-poster.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
+
+  <script src="assets/js/init.js"></script>
+  <script src="assets/js/main.js?v=6fe6731409" defer></script>
+  <script src="assets/js/rsvp.js?v=11ebb6be38" defer></script>
+
+</head>
+
+<body>
+
+<!-- SVG shapes reused throughout the invitation. -->
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+
+  <symbol id="heart" viewBox="0 0 100 90">
+    <path d="M50 87C22 67 2 50 2 27 2 12 13 2 26 2c11 0 19 6 24 15C55 8 63 2 74 2c13 0 24 10 24 25 0 23-20 40-48 60Z" vector-effect="non-scaling-stroke" />
+  </symbol>
+  <symbol id="vine" viewBox="0 0 240 28">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <path d="M108 14c-10-9-22-9-30-2s-20 7-28 0M50 12c-6-5-14-6-22-2M28 10H4" />
+      <path d="M132 14c10-9 22-9 30-2s20 7 28 0M190 12c6-5 14-6 22-2M212 10h24" />
+    </g>
+    <g fill="currentColor">
+      <path d="M120 4l5 10-5 10-5-10z" />
+      <circle cx="104" cy="14" r="1.6" />
+      <circle cx="136" cy="14" r="1.6" />
+      <path d="M66 6c4-4 9-4 11-2-3 3-7 4-11 2zM174 6c-4-4-9-4-11-2 3 3 7 4 11 2z" opacity=".75" />
+      <path d="M40 14c3 4 8 5 11 3-3-3-7-4-11-3zM200 14c-3 4-8 5-11 3 3-3 7-4 11-3z" opacity=".75" />
+    </g>
+  </symbol>
+</svg>
+
+<!-- 1. Intro: local video, poster image, couple's names, and controls. -->
+<header class="intro">
+  <div class="intro__backdrop" aria-hidden="true">
+    <i class="intro__bg intro__bg--cover"></i>
+    <i class="intro__bg intro__bg--end"></i>
+  </div>
+
+  <div class="film">
+    <div class="film__scene">
+      <video class="film__video"
+             data-src="assets/media/intro/wedding-opening-intro.mp4"
+             poster="assets/media/templates/intro-poster.webp"
+             muted playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
+             aria-hidden="true"></video>
+
+      <!-- Show this still image until the video starts. -->
+      <img class="film__cover" src="assets/media/templates/intro-poster.webp"
+           width="1080" height="1920" alt="" aria-hidden="true" fetchpriority="high">
+
+      <!-- Show this final image when the video ends. -->
+      <img class="film__end" data-src="assets/media/templates/intro-end.webp"
+           width="1080" height="1920" alt="" aria-hidden="true">
+    </div>
+
+    <!-- Tap the picture to start the intro. -->
+    <button class="film__play" type="button" aria-label="Open the invitation">
+      <span class="seal" aria-hidden="true">
+        <span class="seal__cta">Tap to open</span>
+      </span>
+      <span class="film__spinner" aria-hidden="true"></span>
+    </button>
+
+    <!-- Show the couple's names after the doors open. -->
+    <div class="hero">
+      <p class="hero__lead" style="--d: .2s">Together with their families</p>
+
+      <h1 class="hero__names">
+        <span class="hero__name" style="--d: .6s">Jaimin</span>
+        <span class="hero__amp" style="--d: 1.35s">&amp;</span>
+        <span class="hero__name" style="--d: 1.6s">Dharmi</span>
+      </h1>
+
+      <svg class="hero__vine" style="--d: 2.5s" aria-hidden="true"><use href="#vine" /></svg>
+
+      <p class="hero__tag" style="--d: 2.8s">are getting married</p>
+    </div>
+
+    <div class="motes" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+
+  <button class="film__skip" type="button">Skip intro</button>
+
+  <!-- Show a link to scroll down after the intro. -->
+  <a class="scroll-cue" href="#invitation">
+    <span>Scroll</span>
+    <i aria-hidden="true"></i>
+  </a>
+</header>
+
+<!-- Simple fallback for when JavaScript is disabled. -->
+<noscript>
+  <style>
+    .film__play, .film__skip, .film__video { display: none; }
+    .film__end { opacity: 1; content: url("assets/media/templates/intro-end.webp"); }
+    body { background-image: url("assets/media/templates/paper-vine.webp"); }
+    .arch::before { border-image-source: url("assets/media/templates/invite-arch.webp?v=2"); }
+    .jhumar { opacity: 1; content: url("assets/media/templates/invite-jhumar.webp"); }
+    .scroll-cue { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  </style>
+</noscript>
+
+<!-- Start and loop the background music after a tap. -->
+<audio class="music" src="assets/media/audio/mangal-rang.mp3" loop preload="none"></audio>
+
+<button class="music-toggle is-muted" type="button" aria-pressed="false" aria-label="Turn music on">
+  <span class="music-toggle__ring" aria-hidden="true"></span>
+  <svg class="music-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 18V5l12-2v13" />
+    <circle cx="6" cy="18" r="3" />
+    <circle cx="18" cy="16" r="3" />
+  </svg>
+  <svg class="music-toggle__slash" viewBox="0 0 24 24" aria-hidden="true">
+    <line x1="3" y1="3" x2="21" y2="21" />
+  </svg>
+</button>
+
+<main>
+
+  <!-- 2. Wedding details and the Ganesh prayer. -->
+  <section class="invitation" id="invitation">
+    <div class="invitation__stage">
+
+      <img class="jhumar jhumar--1" data-src="assets/media/templates/invite-jhumar.webp" width="366" height="1464" alt="" aria-hidden="true" decoding="async">
+      <img class="jhumar jhumar--2" data-src="assets/media/templates/invite-jhumar.webp" width="366" height="1464" alt="" aria-hidden="true" decoding="async">
+      <img class="jhumar jhumar--3" data-src="assets/media/templates/invite-jhumar.webp" width="366" height="1464" alt="" aria-hidden="true" decoding="async">
+
+      <div class="arch reveal">
+
+        <p class="invocation" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+
+        <p class="shloka" lang="sa">
+          <span>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।</span>
+          <span>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</span>
+        </p>
+
+        <p class="blessing">With the blessings of Lord Ganesha</p>
+        <p class="kicker">we request the honour of your presence<br>at the wedding celebration of</p>
+
+        <img class="arch__divider" data-src="assets/media/templates/divider-pearl-rose.webp" width="1000" height="132" alt="" aria-hidden="true" decoding="async">
+
+        <h2 class="couple">
+          <span class="person">
+            <span class="person__name">Jaimin</span>
+            <span class="person__parents">S/O Shri Dineshbhai Rathod &amp; Smt. Kokilaben Rathod</span>
+          </span>
+          <span class="couple__and" aria-hidden="true">&amp;</span>
+          <span class="person">
+            <span class="person__name">Dharmi</span>
+            <span class="person__parents">D/O Shri Kalubhai Solanki &amp; Smt. Kamlaben Solanki</span>
+          </span>
+        </h2>
+
+        <img class="arch__divider" data-src="assets/media/templates/divider-pearl-rose.webp" width="1000" height="132" alt="" aria-hidden="true" decoding="async">
+
+        <div class="details">
+          <p class="details__date">Saturday, 00<sup>th</sup> February 2028</p>
+          <p class="details__ceremony">Shubh Vivah</p>
+          <p class="details__venue">Malekpur, Mahisagar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Scratch the heart to reveal the date and add it to the calendar. -->
+  <section class="save-date" id="save-date" aria-labelledby="save-date-title">
+    <header class="save-date__head reveal">
+      <p class="save-date__kicker">Save the Date</p>
+      <h2 class="save-date__title" id="save-date-title">Scratch to Reveal</h2>
+      <svg class="save-date__vine" aria-hidden="true"><use href="#vine" /></svg>
+    </header>
+
+    <div class="heart reveal" tabindex="0" role="button" aria-label="Scratch the heart to reveal the wedding date">
+
+      <svg class="heart__ground" viewBox="0 0 100 90" aria-hidden="true"><use href="#heart" /></svg>
+
+      <div class="heart__face">
+        <p class="heart__prize">
+          <span class="heart__day">Saturday</span>
+          <span class="heart__num">00</span>
+          <span class="heart__month">February</span>
+          <span class="heart__year">2028</span>
+        </p>
+        <canvas class="heart__foil" aria-hidden="true"></canvas>
+      </div>
+
+      <svg class="heart__edge" viewBox="0 0 100 90" aria-hidden="true">
+        <use href="#heart" />
+        <use class="heart__edge-inner" href="#heart" transform="translate(50 44) scale(.92) translate(-50 -44)" />
+      </svg>
+
+      <svg class="heart__hand" viewBox="0 0 24 24" aria-hidden="true" hidden>
+        <path d="M22 14a8 8 0 0 1-8 8" />
+        <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+        <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" />
+        <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" />
+        <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+      </svg>
+
+      <div class="heart__burst" aria-hidden="true"></div>
+    </div>
+
+    <p class="save-date__hint" aria-live="polite">Scratch the heart to reveal our date</p>
+
+    <a class="save-btn" href="#" download="jaimin-dharmi-wedding.ics"
+       data-title="Jaimin &amp; Dharmi's Wedding"
+       data-start="2028-02-12T18:00:00+05:30"
+       data-end="2028-02-12T23:30:00+05:30"
+       data-location="Malekpur, Mahisagar">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" />
+        <path d="M3 9.5h18M8 2.5v4M16 2.5v4M9.5 15l2 2 3.5-3.5" />
+      </svg>
+      Save the Date
+    </a>
+  </section>
+
+  <!-- 4. Ceremony cards are generated from the JSON below. -->
+  <section class="functions" id="functions" aria-labelledby="functions-title">
+    <header class="functions__head reveal">
+      <p class="functions__kicker">Join us for</p>
+      <h2 class="functions__title" id="functions-title">The Celebrations</h2>
+    </header>
+
+    <div class="functions__list">
+      <span class="functions__string" aria-hidden="true"></span>
+    </div>
+
+    <!-- Edit this JSON to change ceremony names, times, and venues. -->
+    <script type="application/json" class="functions-config">
+{
+  "couple": "Jaimin & Dharmi",
+  "functions": [
+    {
+      "id": "haldi",
+      "name": "Haldi",
+      "subtitle": "",
+      "start": "2028-02-12T10:00:00+05:30",
+      "end": "2028-02-12T13:00:00+05:30",
+      "venueName": "Chatkabeli",
+      "venueAddress": "Chatkabeli, Mahisagar, Gujarat",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=23.163355%2C73.710041&travelmode=driving",
+      "dressCode": { "text": "Shades of yellow" },
+      "accent": "#E8B85C",
+      "image": "assets/media/templates/function-haldi.webp",
+      "butterfly": "assets/media/templates/butterfly-pink"
+    },
+    {
+      "id": "mehendi",
+      "name": "Mehendi",
+      "subtitle": "",
+      "start": "2028-02-12T16:00:00+05:30",
+      "end": "2028-02-12T20:00:00+05:30",
+      "venueName": "Chatkabeli",
+      "venueAddress": "Chatkabeli, Mahisagar, Gujarat",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=23.163355%2C73.710041&travelmode=driving",
+      "dressCode": { "text": "Greens & pastels" },
+      "accent": "#9DAA80",
+      "image": "assets/media/templates/function-mehendi.webp",
+      "butterfly": "assets/media/templates/butterfly-pink"
+    },
+    {
+      "id": "sangeet",
+      "name": "Sangeet",
+      "subtitle": "",
+      "start": "2028-02-12T19:30:00+05:30",
+      "end": "2028-02-12T23:30:00+05:30",
+      "venueName": "Chatkabeli",
+      "venueAddress": "Chatkabeli, Mahisagar, Gujarat",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=23.163355%2C73.710041&travelmode=driving",
+      "dressCode": { "text": "Indo-western glam" },
+      "accent": "#C78A9A",
+      "image": "assets/media/templates/function-sangeet.webp",
+      "butterfly": "assets/media/templates/butterfly-pink"
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding",
+      "subtitle": "Shubh Vivah",
+      "start": "2028-02-12T19:00:00+05:30",
+      "end": "2028-02-12T23:59:00+05:30",
+      "venueName": "Malekpur",
+      "venueAddress": "Mahisagar, Gujarat",
+      "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=23.236581%2C73.735661&travelmode=driving",
+      "dressCode": { "text": "Traditional ethnic" },
+      "accent": "#A8485E",
+      "image": "assets/media/templates/function-wedding.webp",
+      "butterfly": "assets/media/templates/butterfly-pink"
+    }
+  ]
+}
+    </script>
+  </section>
+
+  <!-- 5. Countdown to the wedding. -->
+  <section class="countdown" id="countdown" aria-labelledby="countdown-title"
+           data-target="2028-02-12T18:00:00+05:30"
+           data-done="The celebrations have begun">
+    <header class="countdown__head reveal">
+      <p class="countdown__kicker">Counting down to</p>
+      <h2 class="countdown__title" id="countdown-title">Our Forever</h2>
+    </header>
+
+    <div class="plaque reveal">
+      <img class="plaque__art" data-src="assets/media/templates/countdown-plaque.webp" width="1200" height="648" alt="" aria-hidden="true" decoding="async">
+      <ol class="plaque__windows" role="timer" aria-live="off">
+        <li class="plaque__window"><span class="plaque__num" data-unit="days">00</span><span class="plaque__label">Days</span></li>
+        <li class="plaque__window"><span class="plaque__num" data-unit="hours">00</span><span class="plaque__label">Hours</span></li>
+        <li class="plaque__window"><span class="plaque__num" data-unit="minutes">00</span><span class="plaque__label">Minutes</span></li>
+        <li class="plaque__window"><span class="plaque__num" data-unit="seconds">00</span><span class="plaque__label">Seconds</span></li>
+      </ol>
+    </div>
+
+    <p class="countdown__note">until we say &ldquo;I do&rdquo;</p>
+  </section>
+
+  <!-- 6. Gallery photos and captions are listed in the JSON below. -->
+  <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <header class="gallery__head reveal">
+      <p class="gallery__kicker">Captured with love</p>
+      <h2 class="gallery__title" id="gallery-title">Our Moments</h2>
+    </header>
+
+    <div class="album"></div>
+
+    <!-- Change the photo path, description, caption, or crop position here. -->
+    <script type="application/json" class="gallery-config">
+{
+  "photos": [
+    {
+      "src": "assets/media/couple-photos/gallery-photo-01.webp",
+      "alt": "The couple sitting together among carved stone pillars",
+      "caption": "Where it all began",
+      "focus": "50% 32%"
+    },
+    {
+      "src": "assets/media/couple-photos/gallery-photo-02.webp",
+      "alt": "The couple on a boat at sunset, with gulls over the water",
+      "caption": "Hand in hand",
+      "focus": "55% 45%"
+    },
+    {
+      "src": "assets/media/couple-photos/gallery-photo-03.webp",
+      "alt": "The couple on the steps of a carved sandstone palace",
+      "caption": "Our little world",
+      "focus": "50% 50%"
+    },
+    {
+      "src": "assets/media/couple-photos/gallery-photo-04.webp",
+      "alt": "The couple sitting side by side on old stone steps",
+      "caption": "Forever starts here",
+      "focus": "45% 50%"
+    }
+  ]
+}
+    </script>
+  </section>
+
+  <!-- 7. RSVP form; demo replies are not sent to a server. -->
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+    <header class="rsvp__head reveal">
+      <p class="rsvp__kicker">Kindly reply by 00 January 2028</p>
+      <h2 class="rsvp__title" id="rsvp-title">Will You Join Us?</h2>
+    </header>
+
+    <div class="rsvp__card reveal">
+
+      <form class="rsvp__form" id="rsvp-form">
+        <p class="rsvp__intro">Your presence would make our day complete.</p>
+
+        <div class="rsvp__field">
+          <label class="rsvp__label" for="rsvp-name">Your name</label>
+          <input class="rsvp__input" id="rsvp-name" name="fullName" type="text" autocomplete="name" placeholder="Full name" required>
+        </div>
+
+        <div class="rsvp__field">
+          <label class="rsvp__label" for="rsvp-phone">Phone number</label>
+          <input class="rsvp__input" id="rsvp-phone" name="phoneNumber" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" pattern="[0-9+()\s\-]{7,}" required>
+        </div>
+
+        <fieldset class="rsvp__field">
+          <legend class="rsvp__label">Will you be there?</legend>
+          <div class="rsvp__choices" data-choice="attendingStatus">
+            <button class="rsvp__choice" type="button" aria-pressed="true">Joyfully accept</button>
+            <button class="rsvp__choice" type="button" aria-pressed="false">Regretfully decline</button>
+          </div>
+        </fieldset>
+
+        <!-- Ask for the guest count only when they accept. -->
+        <div class="rsvp__field" id="rsvp-guests-field">
+          <label class="rsvp__label" for="rsvp-guests">Number of guests</label>
+          <div class="rsvp__stepper">
+            <button class="rsvp__step" type="button" data-step="-1" aria-label="One fewer guest">&minus;</button>
+            <input class="rsvp__input rsvp__count" id="rsvp-guests" name="numberOfGuests" type="number" inputmode="numeric" min="1" max="10" value="1">
+            <button class="rsvp__step" type="button" data-step="1" aria-label="One more guest">+</button>
+          </div>
+        </div>
+
+        <div class="rsvp__field">
+          <label class="rsvp__label" for="rsvp-message">A message for us <span>(optional)</span></label>
+          <textarea class="rsvp__input" id="rsvp-message" name="message" rows="3" placeholder="Your blessings &amp; wishes&hellip;"></textarea>
+        </div>
+
+        <button class="rsvp__send" type="submit" id="rsvp-send">
+          <span id="rsvp-send-label">Send RSVP</span>
+        </button>
+      </form>
+
+      <div class="rsvp__done" id="rsvp-thanks" tabindex="-1" hidden>
+        <svg class="rsvp__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+        <h3 class="rsvp__done-title">Thank you, <span data-guest>friend</span>!</h3>
+        <p class="rsvp__done-note">Your seat is saved. We cannot wait to celebrate with you on 00 February.</p>
+        <button class="rsvp__again" type="button">Change my reply</button>
+      </div>
+
+      <div class="rsvp__done" id="rsvp-regrets" tabindex="-1" hidden>
+        <svg class="rsvp__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+        <h3 class="rsvp__done-title">You will be missed, <span data-guest>friend</span></h3>
+        <p class="rsvp__done-note">Thank you for your love and blessings. We will feel them with us on the day.</p>
+        <button class="rsvp__again" type="button">Change my reply</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Final garden scene and thank-you message. -->
+  <section class="thanks" id="thanks" aria-labelledby="thanks-title">
+    <div class="thanks__scene" aria-hidden="true">
+      <picture>
+        <source media="(min-aspect-ratio: 1/1)" data-srcset="assets/media/templates/thanks-garden-wide.webp" width="1671" height="941">
+        <img class="thanks__art" data-src="assets/media/templates/thanks-garden.webp" width="941" height="1672" alt="" decoding="async">
+      </picture>
+    </div>
+
+    <div class="thanks__words reveal">
+      <p class="thanks__kicker">With love &amp; gratitude</p>
+      <h2 class="thanks__title" id="thanks-title">Thank You</h2>
+      <span class="functions__divider" aria-hidden="true"><i></i><i></i><i></i></span>
+
+      <p class="thanks__message">
+        for your love and blessings. Our celebration
+        will not be complete without you.
+      </p>
+
+      <p class="thanks__sign">
+        <span class="thanks__with">With love,</span>
+        <span class="thanks__names">Jaimin &amp; Dharmi</span>
+        <span class="thanks__families">&amp; the Rathod and Solanki families</span>
+      </p>
+
+      <p class="thanks__tag">#JaiminWedsDharmi</p>
+    </div>
+
+    <div class="thanks__petals" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="motes" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="thanks__sky" aria-hidden="true"></div>
+
+    <!-- Edit this JSON to change the blessing messages and butterfly. -->
+    <script type="application/json" class="thanks-config">
+{
+  "butterfly": "assets/media/templates/butterfly-pink",
+  "blessings": [
+    "May you keep choosing each other, every single day.",
+    "Wishing you a lifetime of laughter and long talks.",
+    "May your home always bloom like this garden.",
+    "Two hearts, one beautiful story.",
+    "May every morning feel like your wedding day.",
+    "Here's to forever, and then some.",
+    "May love grow sweeter with every season.",
+    "Blessings, light and endless happiness to you both."
+  ]
+}
+    </script>
+  </section>
+
+  <!-- The footer has the blessing button and event details. -->
+  <footer class="foot">
+    <img class="foot__art" data-src="assets/media/templates/thanks-walk.webp" width="1671" height="521" alt="" aria-hidden="true" decoding="async">
+
+    <div class="foot__wish">
+      <p class="foot__kicker">Leave us a blessing</p>
+      <button class="foot__send" type="button">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M16 7.5c-1.6-3.6-5-6-8.6-6C4.6 1.5 2.5 3.4 2.5 6c0 3.5 3.3 5.4 7.3 5.8-3.1.8-5.3 2.8-5.3 5.3 0 2.4 1.9 4.4 4.4 4.4 3.3 0 5.7-3.2 7.1-7.2 1.4 4 3.8 7.2 7.1 7.2 2.5 0 4.4-2 4.4-4.4 0-2.5-2.2-4.5-5.3-5.3 4-.4 7.3-2.3 7.3-5.8 0-2.6-2.1-4.5-4.9-4.5-3.6 0-7 2.4-8.6 6Z"/><path d="M16 7.5v13"/></svg>
+        Send a blessing
+      </button>
+      <p class="foot__note" aria-live="polite">A butterfly will carry it up to us.</p>
+    </div>
+
+    <span class="functions__divider" aria-hidden="true"><i></i><i></i><i></i></span>
+
+    <p class="foot__when">Saturday, 00 February 2028<span aria-hidden="true"> · </span><br class="foot__br">Malekpur, Mahisagar</p>
+    <p class="foot__made">
+      Made with
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+      for our people
+    </p>
+    <p class="foot__credit">A little piece of forever, crafted by <a href="https://jaimin.web">Jaimin.web</a>.</p>
+
+    <div class="foot__flight" aria-hidden="true"></div>
+  </footer>
+
+</main>
+
+</body>
+</html>
